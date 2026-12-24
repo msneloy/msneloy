@@ -1,17 +1,16 @@
 {
   "name": "msneloy-portfolio",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "engines": {
-    "node": ">=22.3"
+    "node": ">=20"
   },
   "scripts": {
-    "build": "mkdir -p dist && rm -rf dist/* && for f in index.html robots.txt sitemap.xml _headers; do ejs src/$f.ejs -o dist/$f </dev/null || exit 1; done && cp .github/wakatime/social-card.png dist/social-card.png",
+    "build": "bash build.sh",
     "start": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "bash build.sh && wrangler deploy"
   },
   "devDependencies": {
-    "ejs": "^7.0.2",
     "wrangler": "^4.147.0"
   }
 }

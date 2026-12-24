@@ -23,6 +23,21 @@ jobs:
       - name: Install Pillow
         run: pip install pillow
 
+      # The site build (Lean) looks up logos for any new language, editor or
+      # OS in the pinned icon libraries and records them in icons.lock.json,
+      # which the README script below reads. The toolchain is cached between
+      # runs; the first run downloads it.
+      - name: Cache the Lean toolchain and build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            .lake
+          key: lean-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Find logos for new names
+        run: bash build.sh
+
       - name: Refresh WakaTime README
         run: python3 .github/scripts/update_wakatime_readme.py
 
@@ -33,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md .github/wakatime
+          git add README.md .github/wakatime icons.lock.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0

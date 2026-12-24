@@ -3,12 +3,12 @@
 
 Runs in the weekly workflow after update_wakatime_readme.py and writes
 .github/wakatime/social-card.png (1200x630). The site build copies that file
-into dist/, and index.html.ejs points og:image / twitter:image at it.
+into dist/, and Site/Page.lean points og:image / twitter:image at it.
 """
 
 from __future__ import annotations
 
-import json
+import re
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -29,16 +29,16 @@ from update_wakatime_readme import (
 WIDTH, HEIGHT = 1200, 630
 MARGIN = 60
 OUTPUT = CHART_DIR / "social-card.png"
-PROFILE_PATH = ROOT / "src" / "profile.ejs"
+PROFILE_PATH = ROOT / "Site" / "Profile.lean"
 
-# Site palette (mirrors the :root variables in src/index.html.ejs).
-BG = "#080b10"
-GRID = "#0e141b"
-PANEL = "#0d131a"
-LINE = "#1b232c"
-INK = "#eeeae1"
-MUTED = "#a5a9a8"
-DIM = "#68717a"
+# Site palette (mirrors the dark Theme in Site/Style.lean).
+BG = "#0d1117"
+GRID = "#161b22"
+PANEL = "#151b23"
+LINE = "#30363d"
+INK = "#e6edf3"
+MUTED = "#9198a1"
+DIM = "#6e7681"
 SIGNAL = "#a8132b"
 SIGNAL_BRIGHT = "#f04455"
 
@@ -49,9 +49,9 @@ MONO = ["DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "NotoSansMono-Regula
 
 
 def load_profile() -> dict[str, Any]:
-    # profile.ejs is JSON preceded by an EJS comment line; drop the EJS lines.
-    lines = [line for line in PROFILE_PATH.read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("<%")]
-    return json.loads("\n".join(lines))
+    # Site/Profile.lean keeps one `field := "value"` per line for this reader.
+    text = PROFILE_PATH.read_text(encoding="utf-8")
+    return {key: value.replace('\\"', '"') for key, value in re.findall(r'^\s+(\w+) := "((?:[^"\\]|\\.)*)"\s*$', text, re.M)}
 
 
 def find_font(names: list[str], size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:

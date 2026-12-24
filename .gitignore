@@ -6,3 +6,7 @@
 
 # Python bytecode from the README/social-card scripts
 __pycache__/
+
+# Lean build output and the WakaTime snapshot the build fetches
+/.lake
+/.cache

@@ -1,6 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="224" viewBox="0 0 900 224">
-      <rect width="100%" height="100%" fill="transparent"/>
-    <rect x="25" y="46" width="850" height="18" fill="#1e293b" rx="4" />
-      <rect x="25" y="46" width="49.98908125991133" height="18" fill="#f04455" rx="4" /><rect x="74.98908125991133" y="46" width="503.2669502882745" height="18" fill="#42b9c8" rx="4" /><rect x="578.2560315481858" y="46" width="0.2406120555904632" height="18" fill="#f0b64a" rx="4" /><rect x="578.4966436037762" y="46" width="290.5209166488307" height="18" fill="#9584ef" rx="4" /><rect x="869.0175602526069" y="46" width="0.8120946740635165" height="18" fill="#71c98d" rx="4" /><rect x="869.8296549266704" y="46" width="0.003777704417970747" height="18" fill="#ed7f55" rx="4" /><rect x="869.8334326310884" y="46" width="1.8017689639694465" height="18" fill="#58a4e0" rx="4" /><rect x="871.6352015950579" y="46" width="3.3647984049421376" height="18" fill="#e879b0" rx="4" />
-      <rect x="25" y="92" width="12" height="12" rx="3" fill="#f04455"/><text x="46" y="104" fill="#e2e8f0" font-size="16" font-family="sans-serif">AI Coding</text><text x="445" y="104" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">253:55:38</text><rect x="455" y="92" width="12" height="12" rx="3" fill="#42b9c8"/><text x="476" y="104" fill="#e2e8f0" font-size="16" font-family="sans-serif">Browsing</text><text x="875" y="104" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">2556:25:25</text><rect x="25" y="122" width="12" height="12" rx="3" fill="#f0b64a"/><text x="46" y="134" fill="#e2e8f0" font-size="16" font-family="sans-serif">Building</text><text x="445" y="134" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">01:13:20</text><rect x="455" y="122" width="12" height="12" rx="3" fill="#9584ef"/><text x="476" y="134" fill="#e2e8f0" font-size="16" font-family="sans-serif">Coding</text><text x="875" y="134" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">1475:44:48</text><rect x="25" y="152" width="12" height="12" rx="3" fill="#71c98d"/><text x="46" y="164" fill="#e2e8f0" font-size="16" font-family="sans-serif">Debugging</text><text x="445" y="164" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">04:07:30</text><rect x="455" y="152" width="12" height="12" rx="3" fill="#ed7f55"/><text x="476" y="164" fill="#e2e8f0" font-size="16" font-family="sans-serif">Designing</text><text x="875" y="164" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">00:01:09</text><rect x="25" y="182" width="12" height="12" rx="3" fill="#58a4e0"/><text x="46" y="194" fill="#e2e8f0" font-size="16" font-family="sans-serif">Meeting</text><text x="445" y="194" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">09:09:08</text><rect x="455" y="182" width="12" height="12" rx="3" fill="#e879b0"/><text x="476" y="194" fill="#e2e8f0" font-size="16" font-family="sans-serif">Writing Docs</text><text x="875" y="194" fill="#cbd5e1" font-size="15" font-family="sans-serif" text-anchor="end">17:05:31</text>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="272" viewBox="0 0 900 272" font-family="sans-serif">
+  <style>
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.fade-up { animation: fade-up .7s cubic-bezier(.2,.7,.2,1) both; }
+.fade-in { animation: fade-in .6s ease-out both; }
+.grow-x { transform-box: fill-box; transform-origin: left center; animation: grow-x .9s cubic-bezier(.2,.7,.2,1) both; }
+.grow-y { transform-box: fill-box; transform-origin: center bottom; animation: grow-y .9s cubic-bezier(.2,.7,.2,1) both; }
+text { font-variant-numeric: tabular-nums; }
+@keyframes roll { from { transform: translateY(0); } }
+.roll { animation: roll 1.6s cubic-bezier(.15,.85,.25,1) both; }
+/* Ongoing effects, one per card. Each rests invisible (or still), so with
+   reduced motion they simply aren't there. */
+@keyframes pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.pulse { opacity: 0; animation: pulse 4.5s ease-in-out 1.2s infinite; }
+@keyframes glint { 0% { opacity: 0; } 5% { opacity: .4; } 14%, 100% { opacity: 0; } }
+.glint { opacity: 0; animation: glint 7s ease-in-out infinite; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .8; } 100% { opacity: 0; transform: translateY(-150px); } }
+.speck { opacity: 0; animation: rise 9s linear infinite; }
+@keyframes flow { to { transform: translateX(28px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* One clockwise turn a minute, like a second hand. */
+.spin { transform-box: view-box; animation: spin 60s linear 1.8s infinite; }
+.flow { animation: flow 2.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+  
+  <rect width="100%" height="100%" fill="transparent"/>
+  <g class="fade-up" style="animation-delay:0.10s">
+    <defs>
+      <linearGradient id="card-bg-categories" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="340" y2="330"><stop offset="0" stop-color="#e879b0" stop-opacity="0.18"/><stop offset=".6" stop-color="#e879b0" stop-opacity="0"/></linearGradient>
+      <clipPath id="card-clip-categories"><rect x="20" y="10" width="860" height="252" rx="14"/></clipPath>
+    </defs>
+    <rect x="20" y="10" width="860" height="252" rx="14" fill="#161b22"/>
+    <rect x="20" y="10" width="860" height="252" rx="14" fill="url(#card-bg-categories)" stroke="#e879b0" stroke-opacity=".35"/>
+    
+    
+    <rect x="20" y="10" width="860" height="3" fill="#e879b0" clip-path="url(#card-clip-categories)"/>
+    <g transform="translate(42 32)" fill="none" stroke="#e879b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14.5 5 8 8.5 1.5 5z"/><path d="m1.5 8 6.5 3.5L14.5 8M1.5 11l6.5 3.5 6.5-3.5"/></g>
+    <text x="66" y="45" fill="#9198a1" font-size="12" font-weight="700" letter-spacing="1.6">CATEGORIES</text>
+    <text x="858" y="45" fill="#6e7681" font-size="11" font-weight="700" letter-spacing="1.4" text-anchor="end">TOP 8 BY TIME</text>
+    <clipPath id="category-strip"><rect x="44" y="76" width="812" height="22" rx="8"/></clipPath>
+    <rect x="44" y="76" width="812" height="22" rx="8" fill="#21262d"/>
+    <g clip-path="url(#category-strip)"><rect class="grow-x" style="animation-delay:0.30s" x="44.0" y="76" width="56.5" height="22" fill="#f04455"/><rect class="grow-x" style="animation-delay:0.42s" x="100.5" y="76" width="475.5" height="22" fill="#42b9c8"/><rect class="grow-x" style="animation-delay:0.54s" x="576.1" y="76" width="0.2" height="22" fill="#f0b64a"/><rect class="grow-x" style="animation-delay:0.66s" x="576.3" y="76" width="274.0" height="22" fill="#9584ef"/><rect class="grow-x" style="animation-delay:0.78s" x="850.4" y="76" width="0.8" height="22" fill="#71c98d"/><rect class="grow-x" style="animation-delay:0.90s" x="851.1" y="76" width="0.0" height="22" fill="#ed7f55"/><rect class="grow-x" style="animation-delay:1.02s" x="851.1" y="76" width="1.7" height="22" fill="#58a4e0"/><rect class="grow-x" style="animation-delay:1.14s" x="852.8" y="76" width="3.2" height="22" fill="#e879b0"/><g class="fade-in" style="animation-delay:1.40s"><g class="flow" fill="#fff" fill-opacity=".1"><path d="M-12 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M16 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M44 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M72 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M100 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M128 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M156 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M184 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M212 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M240 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M268 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M296 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M324 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M352 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M380 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M408 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M436 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M464 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M492 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M520 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M548 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M576 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M604 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M632 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M660 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M688 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M716 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M744 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M772 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M800 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M828 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M856 98 l13.2 -22 h12 l-13.2 22 z"/><path d="M884 98 l13.2 -22 h12 l-13.2 22 z"/></g></g></g>
+    <g class="fade-up" style="animation-delay:0.50s">
+      <rect x="48" y="128" width="14" height="14" rx="4" fill="#f04455"/>
+      <text x="74" y="141" fill="#e6edf3" font-size="17">AI Coding</text>
+      <text x="440" y="141" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">306:30:14</text>
+    </g><g class="fade-up" style="animation-delay:0.58s">
+      <rect x="460" y="128" width="14" height="14" rx="4" fill="#42b9c8"/>
+      <text x="486" y="141" fill="#e6edf3" font-size="17">Browsing</text>
+      <text x="852" y="141" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">2577:56:52</text>
+    </g><g class="fade-up" style="animation-delay:0.66s">
+      <rect x="48" y="160" width="14" height="14" rx="4" fill="#f0b64a"/>
+      <text x="74" y="173" fill="#e6edf3" font-size="17">Building</text>
+      <text x="440" y="173" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">01:13:20</text>
+    </g><g class="fade-up" style="animation-delay:0.74s">
+      <rect x="460" y="160" width="14" height="14" rx="4" fill="#9584ef"/>
+      <text x="486" y="173" fill="#e6edf3" font-size="17">Coding</text>
+      <text x="852" y="173" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">1485:36:37</text>
+    </g><g class="fade-up" style="animation-delay:0.82s">
+      <rect x="48" y="192" width="14" height="14" rx="4" fill="#71c98d"/>
+      <text x="74" y="205" fill="#e6edf3" font-size="17">Debugging</text>
+      <text x="440" y="205" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">04:07:30</text>
+    </g><g class="fade-up" style="animation-delay:0.90s">
+      <rect x="460" y="192" width="14" height="14" rx="4" fill="#ed7f55"/>
+      <text x="486" y="205" fill="#e6edf3" font-size="17">Designing</text>
+      <text x="852" y="205" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">00:01:09</text>
+    </g><g class="fade-up" style="animation-delay:0.98s">
+      <rect x="48" y="224" width="14" height="14" rx="4" fill="#58a4e0"/>
+      <text x="74" y="237" fill="#e6edf3" font-size="17">Meeting</text>
+      <text x="440" y="237" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">09:15:53</text>
+    </g><g class="fade-up" style="animation-delay:1.06s">
+      <rect x="460" y="224" width="14" height="14" rx="4" fill="#e879b0"/>
+      <text x="486" y="237" fill="#e6edf3" font-size="17">Writing Docs</text>
+      <text x="852" y="237" fill="#f0f6fc" font-size="16" font-weight="700" text-anchor="end">17:09:45</text>
+    </g>
+  </g>
+</svg>
