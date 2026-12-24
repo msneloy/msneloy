@@ -1,9 +1,9 @@
-## Systems Engineer.
+I build hardware and the software that runs on it: microcontroller firmware, embedded Linux, servers and networks.
 
-> There are two versions of my work.
-> One is documented, tested, and built to last.
-> The other is functional.
-> Which one you receive depends entirely on you.
+- **[multi-protocol-tester-field-manual](https://github.com/msneloy/multi-protocol-tester-field-manual)**: pinouts, PCB diagrams and fault reference for cable testers, a DDR3/4/5 memory tester and a POST debug card
+- **[EagleEye](https://github.com/msneloy/EagleEye)**: ESP32-CAM IP-camera firmware (ESP-IDF/FreeRTOS): HTTPS streaming, encrypted SD recording, OTA with rollback
+- **[ORION](https://github.com/msneloy/ORION)**: Wi-Fi signalling light for the ESP-01S relay board (NodeMCU Lua)
+- **[TERRA](https://github.com/YouthNotion/TERRA)** (Youth Notion): solar-powered flood-monitoring nodes
 
 <!-- WAKATIME:START -->
 
@@ -30,5 +30,3 @@
 <!-- WAKATIME:END -->
 
 Email: mahadi.s.neloy@gmail.com
-
-_Problems get solved, or I find somewhere that lets me solve them._
